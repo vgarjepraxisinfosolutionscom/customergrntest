@@ -1,0 +1,58 @@
+<mvc:View controllerName="test.customergrntest.controller.testGRN"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:u="sap.ui.unified">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <VBox id="_IDGenVBox" class="sapUiMediumMargin">
+
+                <!-- File Upload Field -->
+                <Label id="_IDGenLabel1" text="Import CSV File" required="true"/>
+                <u:FileUploader
+                    id="fileUploader"
+                    name="importFile"
+                    width="400px"
+                    tooltip="Browse and upload your CSV file"
+                    placeholder="Choose a .csv file..."
+                    fileType="csv"
+                    maximumFileSize="10"
+                    typeMissmatch="onFileTypeMismatch"
+                    change="onFileChange"
+                    style="Emphasized"
+                    buttonText="Browse File"
+                    buttonOnly="false"
+                    uploadOnChange="false"
+                />
+
+                <!-- Upload Button -->
+                <Button id="_IDGenButton"
+                    text="Upload"
+                    type="Emphasized"
+                    press="onUpload"
+                    class="sapUiSmallMarginTop"
+                />
+
+                <!-- Upload Progress / Result -->
+                <MessageStrip
+                    id="uploadStatus"
+                    text=""
+                    type="Information"
+                    showIcon="true"
+                    visible="false"
+                    class="sapUiSmallMarginTop"
+                />
+
+                <!-- Invalid Date Errors (shown inline, no popup) -->
+                <MessageStrip
+                    id="dateErrorStatus"
+                    text=""
+                    type="Error"
+                    showIcon="true"
+                    visible="false"
+                    class="sapUiSmallMarginTop"
+                />
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
